@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack</title>
-    <meta name="description" content="Portfolio of Diego Tuesta, Systems Engineer from Peru with 5+ years of experience in IT. Mobile Application Developer at NTT DATA Europe &amp; Latam, previously Frontend Developer at 10Pearls. Angular, React, React Native, TypeScript and Node.js.">
+    <title data-i18n="meta.title">Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack</title>
+    <meta name="description" content="Portfolio of Diego Tuesta, Systems Engineer from Peru with 5+ years of experience in IT. Mobile Application Developer at NTT DATA Europe &amp; Latam, previously Frontend Developer at 10Pearls. Angular, React, React Native, TypeScript and Node.js." data-i18n-attr="content:meta.description">
     <meta name="keywords" content="Diego Tuesta, portfolio, CV, Software Engineer, Frontend Developer, Mobile Application Developer, Full-Stack Developer, Angular, React, React Native, TypeScript, Node.js, Peru">
     <meta name="author" content="Diego Tuesta">
     <meta name="robots" content="index, follow">
@@ -12,10 +12,13 @@
     <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack">
-    <meta property="og:description" content="Mobile Application Developer at NTT DATA Europe &amp; Latam. Angular, React, React Native, TypeScript and Node.js.">
+    <meta property="og:title" content="Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack" data-i18n-attr="content:meta.ogTitle">
+    <meta property="og:description" content="Mobile Application Developer at NTT DATA Europe &amp; Latam. Angular, React, React Native, TypeScript and Node.js." data-i18n-attr="content:meta.ogDescription">
     <meta property="og:url" content="https://projects-diego-tuesta.netlify.app/">
     <link rel="canonical" href="https://projects-diego-tuesta.netlify.app/">
+    <link rel="alternate" hreflang="en" href="https://projects-diego-tuesta.netlify.app/?lang=en">
+    <link rel="alternate" hreflang="es" href="https://projects-diego-tuesta.netlify.app/?lang=es">
+    <link rel="alternate" hreflang="x-default" href="https://projects-diego-tuesta.netlify.app/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0182f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EDT%3C/text%3E%3C/svg%3E">
     <script>
         (function () {
@@ -27,6 +30,23 @@
             } catch (e) {}
             root.setAttribute('data-theme', theme);
             root.classList.add('js');
+
+            var lang = null;
+            try {
+                var param = new URLSearchParams(window.location.search).get('lang');
+                if (param === 'en' || param === 'es') {
+                    lang = param;
+                    localStorage.setItem('lang', param);
+                } else {
+                    lang = localStorage.getItem('lang');
+                }
+            } catch (e) {}
+            if (lang !== 'en' && lang !== 'es') {
+                var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                lang = /^es\b/i.test(browser) ? 'es' : 'en';
+            }
+            root.lang = lang;
+            if (lang !== 'en') root.classList.add('i18n-pending');
         })();
     </script>
     <link rel="stylesheet" href="./assets/css/style.css">
@@ -49,30 +69,34 @@
         <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></symbol>
     </svg>
 
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="header">
-        <nav class="navbar container" aria-label="Main">
-            <a class="logo" href="#home" aria-label="Diego Tuesta, back to top">D<span>T</span></a>
+        <nav class="navbar container" aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
+            <a class="logo" href="#home" aria-label="Diego Tuesta, back to top" data-i18n-attr="aria-label:a11y.logo">D<span>T</span></a>
 
             <div class="navbar__menu" id="nav-menu">
                 <ul class="navbar__list">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                    <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     <li><a href="./cv/">CV</a></li>
                 </ul>
             </div>
 
             <div class="navbar__actions">
-                <a class="icon-btn" href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+                <a class="icon-btn" href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)" data-i18n-attr="aria-label:a11y.linkedin">
                     <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
                 </a>
-                <a class="icon-btn" href="https://github.com/diegotuestacode" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)">
+                <a class="icon-btn" href="https://github.com/diegotuestacode" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)" data-i18n-attr="aria-label:a11y.github">
                     <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                 </a>
+                <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
+                    <button class="lang-switch__btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                    <button class="lang-switch__btn" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+                </div>
                 <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
                     <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
                     <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -89,25 +113,25 @@
         <section id="home" class="hero">
             <div id="particles-js" class="hero__particles" aria-hidden="true"></div>
             <div class="container hero__inner">
-                <img class="hero__photo" src="./assets/img/diego-tuesta.webp" alt="Portrait of Diego Tuesta" width="480" height="480">
+                <img class="hero__photo" src="./assets/img/diego-tuesta.webp" alt="Portrait of Diego Tuesta" width="480" height="480" data-i18n-attr="alt:img.portrait">
                 <div class="hero__text">
-                    <p class="eyebrow">Hi, I'm</p>
+                    <p class="eyebrow" data-i18n="hero.hi">Hi, I'm</p>
                     <h1 class="hero__name">Diego <span>Tuesta</span></h1>
-                    <p class="hero__role">Software Engineer · Mobile Application Developer at <strong>NTT DATA Europe &amp; Latam</strong></p>
+                    <p class="hero__role" data-i18n="hero.role">Software Engineer · Mobile Application Developer at <strong>NTT DATA Europe &amp; Latam</strong></p>
                     <p class="hero__typed">
-                        <span class="sr-only">Frontend, Mobile, Backend and Full-Stack developer.</span>
-                        <span aria-hidden="true"><span id="text-animated">Full-Stack</span> developer</span>
+                        <span class="sr-only" data-i18n="hero.sr">Frontend, Mobile, Backend and Full-Stack developer.</span>
+                        <span aria-hidden="true"><span data-i18n="hero.typedPrefix"></span><span id="text-animated">Full-Stack</span><span data-i18n="hero.typedSuffix"> developer</span></span>
                     </p>
                     <p class="hero__meta">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> Peru · 5+ years in IT
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> <span data-i18n="hero.meta">Peru · 5+ years in IT</span>
                     </p>
                     <div class="hero__cta">
-                        <a class="btn btn--primary" href="#contact">Contact me</a>
+                        <a class="btn btn--primary" href="#contact" data-i18n="hero.contact">Contact me</a>
                         <a class="btn btn--ghost" href="./cv/">
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"/></svg> View CV
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"/></svg> <span data-i18n="hero.viewCv">View CV</span>
                         </a>
-                        <a class="btn btn--ghost" href="./cv/Diego-Tuesta-CV.pdf" download>
-                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg> Download PDF
+                        <a class="btn btn--ghost" href="./cv/Diego-Tuesta-CV.pdf" download data-i18n-attr="href:cv.pdfHref">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-download"/></svg> <span data-i18n="hero.download">Download PDF</span>
                         </a>
                     </div>
                 </div>
@@ -116,25 +140,25 @@
 
         <section id="about" class="section">
             <div class="container about">
-                <h2 class="section__title">About me</h2>
+                <h2 class="section__title" data-i18n="about.title">About me</h2>
                 <div class="about__grid">
                     <div class="about__text reveal">
-                        <p>
+                        <p data-i18n="about.p1">
                             I'm a <strong>Systems Engineer</strong> from Peru with more than <strong>5 years of experience in IT</strong>,
                             currently working as a <strong>Mobile Application Developer at NTT DATA Europe &amp; Latam</strong>.
                             I build web and mobile applications and internal systems with <strong>Angular, React, React Native, TypeScript and Node.js</strong>
                             for clients in banking, telecommunications and tourism.
                         </p>
-                        <p>
+                        <p data-i18n="about.p2">
                             I take initiative, adapt quickly and enjoy working in teams. I'm constantly learning and researching
                             new ways to get the work done, and I challenge myself every day to reach the goals I set.
                             I'm currently completing a <strong>Master's in IT Management and Digital Transformation</strong> at UTP.
                         </p>
                     </div>
-                    <ul class="stats reveal" aria-label="Highlights">
-                        <li class="stat"><span class="stat__value">5+</span><span class="stat__label">years in IT</span></li>
-                        <li class="stat"><span class="stat__value">3+</span><span class="stat__label">years building software professionally</span></li>
-                        <li class="stat"><span class="stat__value">4</span><span class="stat__label">companies as a developer</span></li>
+                    <ul class="stats reveal" aria-label="Highlights" data-i18n-attr="aria-label:a11y.highlights">
+                        <li class="stat"><span class="stat__value">5+</span><span class="stat__label" data-i18n="stats.years">years in IT</span></li>
+                        <li class="stat"><span class="stat__value">3+</span><span class="stat__label" data-i18n="stats.software">years building software professionally</span></li>
+                        <li class="stat"><span class="stat__value">4</span><span class="stat__label" data-i18n="stats.companies">companies as a developer</span></li>
                     </ul>
                 </div>
             </div>
@@ -142,86 +166,86 @@
 
         <section id="experience" class="section section--alt">
             <div class="container">
-                <h2 class="section__title">Experience</h2>
+                <h2 class="section__title" data-i18n="nav.experience">Experience</h2>
                 <ol class="timeline">
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>Mobile Application Developer <span class="at">· NTT DATA Europe &amp; Latam</span></h3>
-                            <p class="timeline__date"><time datetime="2025-12">Dec 2025</time> – Present · Peru</p>
+                            <h3 data-i18n="exp.ntt.title">Mobile Application Developer <span class="at">· NTT DATA Europe &amp; Latam</span></h3>
+                            <p class="timeline__date" data-i18n="exp.ntt.date"><time datetime="2025-12">Dec 2025</time> – Present · Peru</p>
                         </div>
-                        <span class="badge">Current</span>
+                        <span class="badge" data-i18n="exp.current">Current</span>
                         <ul class="timeline__list">
-                            <li>Develop React Native features for a Super App used by thousands of users.</li>
-                            <li>Build reusable components that shorten development time.</li>
-                            <li>Contribute to a Mini App–based architecture.</li>
-                            <li>Integrate REST APIs and manage state with Zustand.</li>
+                            <li data-i18n="exp.ntt.1">Develop React Native features for a Super App used by thousands of users.</li>
+                            <li data-i18n="exp.ntt.2">Build reusable components that shorten development time.</li>
+                            <li data-i18n="exp.ntt.3">Contribute to a Mini App–based architecture.</li>
+                            <li data-i18n="exp.ntt.4">Integrate REST APIs and manage state with Zustand.</li>
                         </ul>
-                        <ul class="tags" aria-label="Technologies">
-                            <li>React Native</li><li>Zustand</li><li>REST APIs</li><li>Mini Apps</li>
+                        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
+                            <li>React Native</li><li>Zustand</li><li data-i18n="tag.restApis">REST APIs</li><li>Mini Apps</li>
                         </ul>
                     </li>
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>Frontend Developer <span class="at">· 10Pearls</span></h3>
-                            <p class="timeline__date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-08">Aug 2025</time> · Peru · Client: Banco Azteca México</p>
+                            <h3 data-i18n="exp.10p.title">Frontend Developer <span class="at">· 10Pearls</span></h3>
+                            <p class="timeline__date" data-i18n="exp.10p.date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-08">Aug 2025</time> · Peru · Client: Banco Azteca México</p>
                         </div>
                         <ul class="timeline__list">
-                            <li>Designed, built and shipped web applications and internal systems.</li>
-                            <li>Built interactive, accessible interfaces with Angular, TypeScript and Ionic.</li>
-                            <li>Developed and maintained server-side services with Node.js and Express; contributed to Angular Universal services.</li>
-                            <li>Raised quality with automated unit, integration, regression and E2E tests, reducing production defects.</li>
-                            <li>Deployed and integrated changes on AWS, using S3 for storage and application distribution.</li>
+                            <li data-i18n="exp.10p.1">Designed, built and shipped web applications and internal systems.</li>
+                            <li data-i18n="exp.10p.2">Built interactive, accessible interfaces with Angular, TypeScript and Ionic.</li>
+                            <li data-i18n="exp.10p.3">Developed and maintained server-side services with Node.js and Express; contributed to Angular Universal services.</li>
+                            <li data-i18n="exp.10p.4">Raised quality with automated unit, integration, regression and E2E tests, reducing production defects.</li>
+                            <li data-i18n="exp.10p.5">Deployed and integrated changes on AWS, using S3 for storage and application distribution.</li>
                         </ul>
-                        <ul class="tags" aria-label="Technologies">
-                            <li>Angular</li><li>TypeScript</li><li>Ionic</li><li>Node.js</li><li>Express</li><li>AWS S3</li><li>Testing</li>
+                        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
+                            <li>Angular</li><li>TypeScript</li><li>Ionic</li><li>Node.js</li><li>Express</li><li>AWS S3</li><li data-i18n="tag.testing">Testing</li>
                         </ul>
                     </li>
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>Developer I <span class="at">· Avatar Global</span></h3>
-                            <p class="timeline__date"><time datetime="2023-11">Nov 2023</time> – <time datetime="2024-10">Oct 2024</time> · Lima, Peru · Client: Claro Colombia</p>
+                            <h3 data-i18n="exp.avatar.title">Developer I <span class="at">· Avatar Global</span></h3>
+                            <p class="timeline__date" data-i18n="exp.avatar.date"><time datetime="2023-11">Nov 2023</time> – <time datetime="2024-10">Oct 2024</time> · Lima, Peru · Client: Claro Colombia</p>
                         </div>
                         <ul class="timeline__list">
-                            <li>Developed software components on HCL Commerce to the agreed standards and deadlines.</li>
-                            <li>Fixed issues found during certification so releases reached the client on time and with quality.</li>
-                            <li>Implemented and ran performance-testing scenarios.</li>
-                            <li>Researched new technologies and tools to propose improvements.</li>
+                            <li data-i18n="exp.avatar.1">Developed software components on HCL Commerce to the agreed standards and deadlines.</li>
+                            <li data-i18n="exp.avatar.2">Fixed issues found during certification so releases reached the client on time and with quality.</li>
+                            <li data-i18n="exp.avatar.3">Implemented and ran performance-testing scenarios.</li>
+                            <li data-i18n="exp.avatar.4">Researched new technologies and tools to propose improvements.</li>
                         </ul>
-                        <ul class="tags" aria-label="Technologies">
-                            <li>HCL Commerce</li><li>Java</li><li>Node.js</li><li>React</li><li>Next.js</li><li>Oracle DB</li><li>REST APIs</li>
+                        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
+                            <li>HCL Commerce</li><li>Java</li><li>Node.js</li><li>React</li><li>Next.js</li><li>Oracle DB</li><li data-i18n="tag.restApis">REST APIs</li>
                         </ul>
                     </li>
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>Full-Stack Developer (Professional Intern) <span class="at">· Caja Maynas</span></h3>
-                            <p class="timeline__date"><time datetime="2023-05">May 2023</time> – <time datetime="2023-11">Nov 2023</time> · Iquitos, Peru</p>
+                            <h3 data-i18n="exp.caja.title">Full-Stack Developer (Professional Intern) <span class="at">· Caja Maynas</span></h3>
+                            <p class="timeline__date" data-i18n="exp.caja.date"><time datetime="2023-05">May 2023</time> – <time datetime="2023-11">Nov 2023</time> · Iquitos, Peru</p>
                         </div>
-                        <ul class="tags" aria-label="Technologies">
+                        <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
                             <li>JavaScript</li><li>Node.js</li><li>React</li><li>Angular</li><li>Java</li><li>.NET</li><li>SQL</li>
                         </ul>
                     </li>
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>FISE Coordinator / Supervisor <span class="at">· Electro Oriente S.A.</span></h3>
-                            <p class="timeline__date"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-02">Feb 2023</time> · Iquitos, Peru</p>
+                            <h3 data-i18n="exp.eo.title">FISE Coordinator / Supervisor <span class="at">· Electro Oriente S.A.</span></h3>
+                            <p class="timeline__date" data-i18n="exp.eo.date"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-02">Feb 2023</time> · Iquitos, Peru</p>
                         </div>
                         <ul class="timeline__list">
-                            <li>FISE Supervisor (Jun – Aug 2022), then FISE Coordinator (Aug 2022 – Feb 2023).</li>
-                            <li>Grew the number of customers and partners of the program.</li>
-                            <li>Led improvements to the per-branch receipt generation system.</li>
+                            <li data-i18n="exp.eo.1">FISE Supervisor (Jun – Aug 2022), then FISE Coordinator (Aug 2022 – Feb 2023).</li>
+                            <li data-i18n="exp.eo.2">Grew the number of customers and partners of the program.</li>
+                            <li data-i18n="exp.eo.3">Led improvements to the per-branch receipt generation system.</li>
                         </ul>
                     </li>
                     <li class="timeline__item reveal">
                         <div class="timeline__head">
-                            <h3>IT Analyst <span class="at">· Dirección Regional de Educación de Loreto</span></h3>
-                            <p class="timeline__date"><time datetime="2020-07">Jul 2020</time> – <time datetime="2021-12">Dec 2021</time> · Loreto, Peru</p>
+                            <h3 data-i18n="exp.drel.title">IT Analyst <span class="at">· Dirección Regional de Educación de Loreto</span></h3>
+                            <p class="timeline__date" data-i18n="exp.drel.date"><time datetime="2020-07">Jul 2020</time> – <time datetime="2021-12">Dec 2021</time> · Loreto, Peru</p>
                         </div>
                         <ul class="timeline__list">
-                            <li>Designed data-processing system projects based on the organization's needs.</li>
-                            <li>Programmed and supervised the implementation of electronic data-processing systems.</li>
-                            <li>Tested the programs I built to detect and fix errors and deficiencies.</li>
-                            <li>Corrected inconsistencies in the data to be processed and tracked program execution times.</li>
-                            <li>Ran feasibility studies for automated systems and recommended improvements and new techniques.</li>
+                            <li data-i18n="exp.drel.1">Designed data-processing system projects based on the organization's needs.</li>
+                            <li data-i18n="exp.drel.2">Programmed and supervised the implementation of electronic data-processing systems.</li>
+                            <li data-i18n="exp.drel.3">Tested the programs I built to detect and fix errors and deficiencies.</li>
+                            <li data-i18n="exp.drel.4">Corrected inconsistencies in the data to be processed and tracked program execution times.</li>
+                            <li data-i18n="exp.drel.5">Ran feasibility studies for automated systems and recommended improvements and new techniques.</li>
                         </ul>
                     </li>
                 </ol>
@@ -230,34 +254,34 @@
 
         <section id="skills" class="section">
             <div class="container">
-                <h2 class="section__title">Skills</h2>
+                <h2 class="section__title" data-i18n="nav.skills">Skills</h2>
                 <div class="skills">
                     <article class="card reveal">
-                        <h3>Frontend &amp; mobile</h3>
+                        <h3 data-i18n="skills.frontend">Frontend &amp; mobile</h3>
                         <ul class="tags">
-                            <li>Mobile app development</li><li>React Native</li><li>Zustand</li><li>Ionic</li><li>Angular</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li>
+                            <li data-i18n="tag.mobileDev">Mobile app development</li><li>React Native</li><li>Zustand</li><li>Ionic</li><li>Angular</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li>
                         </ul>
                     </article>
                     <article class="card reveal">
-                        <h3>Backend &amp; data</h3>
+                        <h3 data-i18n="skills.backend">Backend &amp; data</h3>
                         <ul class="tags">
-                            <li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>.NET</li><li>PHP</li><li>REST APIs</li><li>JWT</li><li>SQL</li><li>PostgreSQL</li><li>Oracle DB</li>
+                            <li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>.NET</li><li>PHP</li><li data-i18n="tag.restApis">REST APIs</li><li>JWT</li><li>SQL</li><li>PostgreSQL</li><li>Oracle DB</li>
                         </ul>
                     </article>
                     <article class="card reveal">
-                        <h3>Cloud, quality &amp; tools</h3>
+                        <h3 data-i18n="skills.tools">Cloud, quality &amp; tools</h3>
                         <ul class="tags">
-                            <li>AWS S3</li><li>Docker</li><li>Jenkins</li><li>Unit &amp; E2E testing</li><li>Performance testing</li><li>HCL Commerce</li><li>Git</li><li>GitHub</li><li>GitHub Copilot</li>
+                            <li>AWS S3</li><li>Docker</li><li>Jenkins</li><li data-i18n="tag.unitE2e">Unit &amp; E2E testing</li><li data-i18n="tag.perf">Performance testing</li><li>HCL Commerce</li><li>Git</li><li>GitHub</li><li>GitHub Copilot</li>
                         </ul>
                     </article>
                     <article class="card card--wide reveal">
-                        <h3>Soft skills</h3>
+                        <h3 data-i18n="skills.soft">Soft skills</h3>
                         <dl class="soft">
-                            <div><dt>Teamwork</dt><dd>I like to collaborate and learn from others.</dd></div>
-                            <div><dt>Working under pressure</dt><dd>I recognize risks early and act accordingly.</dd></div>
-                            <div><dt>Fast learner</dt><dd>I'm resourceful and learn quickly through practice.</dd></div>
-                            <div><dt>Leadership</dt><dd>Learned through my work and social life.</dd></div>
-                            <div><dt>Simplicity</dt><dd>I enjoy exploring new ideas, but I always keep a simple approach to problems.</dd></div>
+                            <div><dt data-i18n="soft.team">Teamwork</dt><dd data-i18n="soft.team.d">I like to collaborate and learn from others.</dd></div>
+                            <div><dt data-i18n="soft.pressure">Working under pressure</dt><dd data-i18n="soft.pressure.d">I recognize risks early and act accordingly.</dd></div>
+                            <div><dt data-i18n="soft.learner">Fast learner</dt><dd data-i18n="soft.learner.d">I'm resourceful and learn quickly through practice.</dd></div>
+                            <div><dt data-i18n="soft.lead">Leadership</dt><dd data-i18n="soft.lead.d">Learned through my work and social life.</dd></div>
+                            <div><dt data-i18n="soft.simple">Simplicity</dt><dd data-i18n="soft.simple.d">I enjoy exploring new ideas, but I always keep a simple approach to problems.</dd></div>
                         </dl>
                     </article>
                 </div>
@@ -266,80 +290,80 @@
 
         <section id="projects" class="section section--alt">
             <div class="container">
-                <h2 class="section__title">Projects</h2>
+                <h2 class="section__title" data-i18n="nav.projects">Projects</h2>
                 <div class="projects">
                     <article class="project reveal">
                         <div class="project__media">
-                            <img src="./assets/img/mundo-w.webp" alt="Mundo Chachapoyas home page on desktop" width="1200" height="603" loading="lazy" decoding="async">
+                            <img src="./assets/img/mundo-w.webp" alt="Mundo Chachapoyas home page on desktop" width="1200" height="603" loading="lazy" decoding="async" data-i18n-attr="alt:img.mundo">
                             <img class="project__phone" src="./assets/img/mundo-m.webp" alt="" width="360" height="779" loading="lazy" decoding="async">
                         </div>
                         <div class="project__body">
                             <h3>Mundo Chachapoyas</h3>
-                            <p>Web portal that promotes tourism in the Amazonas region of Peru, with listings for accommodation, services, experiences, attractions and typical dishes.</p>
-                            <ul class="tags" aria-label="Technologies">
+                            <p data-i18n="proj.mundo">Web portal that promotes tourism in the Amazonas region of Peru, with listings for accommodation, services, experiences, attractions and typical dishes.</p>
+                            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
                                 <li>React</li><li>Tailwind</li><li>React Router</li><li>Axios</li><li>Cognito</li>
                             </ul>
                             <div class="project__links">
-                                <a class="btn btn--primary btn--sm" href="https://mundochachapoyas.pe/" target="_blank" rel="noopener">Live site<span class="sr-only">: Mundo Chachapoyas (opens in a new tab)</span></a>
-                                <span class="project__note">Client project · private code</span>
+                                <a class="btn btn--primary btn--sm" href="https://mundochachapoyas.pe/" target="_blank" rel="noopener"><span data-i18n="proj.live">Live site</span><span class="sr-only">: Mundo Chachapoyas <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+                                <span class="project__note" data-i18n="proj.note">Client project · private code</span>
                             </div>
                         </div>
                     </article>
                     <article class="project reveal">
                         <div class="project__media">
-                            <img src="./assets/img/pokedex-w.webp" alt="Pokédex app listing Pokémon on desktop" width="1200" height="577" loading="lazy" decoding="async">
+                            <img src="./assets/img/pokedex-w.webp" alt="Pokédex app listing Pokémon on desktop" width="1200" height="577" loading="lazy" decoding="async" data-i18n-attr="alt:img.pokedex">
                             <img class="project__phone" src="./assets/img/pokedex-m.webp" alt="" width="291" height="583" loading="lazy" decoding="async">
                         </div>
                         <div class="project__body">
                             <h3>Pokédex</h3>
-                            <p>Consumes a large public API with pagination, filtering and autocomplete search. There's nothing a Pokédex does that this site doesn't.</p>
-                            <ul class="tags" aria-label="Technologies">
+                            <p data-i18n="proj.pokedex">Consumes a large public API with pagination, filtering and autocomplete search. There's nothing a Pokédex does that this site doesn't.</p>
+                            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
                                 <li>React</li><li>Redux</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
                             </ul>
                             <div class="project__links">
-                                <a class="btn btn--primary btn--sm" href="https://pokedex-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Pokédex (opens in a new tab)</span></a>
-                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/pokeapi" target="_blank" rel="noopener">Code<span class="sr-only">: Pokédex on GitHub (opens in a new tab)</span></a>
+                                <a class="btn btn--primary btn--sm" href="https://pokedex-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Pokédex <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/pokeapi" target="_blank" rel="noopener"><span data-i18n="proj.code">Code</span><span class="sr-only">: Pokédex <span data-i18n="a11y.onGithubNewTab">on GitHub (opens in a new tab)</span></span></a>
                             </div>
                         </div>
                     </article>
                     <article class="project reveal">
                         <div class="project__media">
-                            <img src="./assets/img/ricky-w.webp" alt="Rick and Morty location explorer on desktop" width="1200" height="570" loading="lazy" decoding="async">
+                            <img src="./assets/img/ricky-w.webp" alt="Rick and Morty location explorer on desktop" width="1200" height="570" loading="lazy" decoding="async" data-i18n-attr="alt:img.rick">
                             <img class="project__phone" src="./assets/img/ricky-m.webp" alt="" width="199" height="531" loading="lazy" decoding="async">
                         </div>
                         <div class="project__body">
                             <h3>Rick and Morty</h3>
-                            <p>Organizes the inhabitants of the Rick and Morty universe by location and shows each character's details. Just type a location in the search bar.</p>
-                            <ul class="tags" aria-label="Technologies">
+                            <p data-i18n="proj.rick">Organizes the inhabitants of the Rick and Morty universe by location and shows each character's details. Just type a location in the search bar.</p>
+                            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
                                 <li>React</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
                             </ul>
                             <div class="project__links">
-                                <a class="btn btn--primary btn--sm" href="https://rick-and-morty-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Rick and Morty (opens in a new tab)</span></a>
-                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/rick-and-morty" target="_blank" rel="noopener">Code<span class="sr-only">: Rick and Morty on GitHub (opens in a new tab)</span></a>
+                                <a class="btn btn--primary btn--sm" href="https://rick-and-morty-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Rick and Morty <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/rick-and-morty" target="_blank" rel="noopener"><span data-i18n="proj.code">Code</span><span class="sr-only">: Rick and Morty <span data-i18n="a11y.onGithubNewTab">on GitHub (opens in a new tab)</span></span></a>
                             </div>
                         </div>
                     </article>
                     <article class="project reveal">
                         <div class="project__media">
-                            <img src="./assets/img/weather-w.webp" alt="Weather app showing current conditions on desktop" width="1200" height="574" loading="lazy" decoding="async">
+                            <img src="./assets/img/weather-w.webp" alt="Weather app showing current conditions on desktop" width="1200" height="574" loading="lazy" decoding="async" data-i18n-attr="alt:img.weather">
                             <img class="project__phone" src="./assets/img/weather-m.webp" alt="" width="295" height="553" loading="lazy" decoding="async">
                         </div>
                         <div class="project__body">
-                            <h3>Weather App</h3>
-                            <p>Shows real-time weather for the browser's location or for any city you search.</p>
-                            <ul class="tags" aria-label="Technologies">
+                            <h3 data-i18n="proj.weather.title">Weather App</h3>
+                            <p data-i18n="proj.weather">Shows real-time weather for the browser's location or for any city you search.</p>
+                            <ul class="tags" aria-label="Technologies" data-i18n-attr="aria-label:a11y.technologies">
                                 <li>React</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
                             </ul>
                             <div class="project__links">
-                                <a class="btn btn--primary btn--sm" href="https://climate-app-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Weather App (opens in a new tab)</span></a>
-                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/climate-app" target="_blank" rel="noopener">Code<span class="sr-only">: Weather App on GitHub (opens in a new tab)</span></a>
+                                <a class="btn btn--primary btn--sm" href="https://climate-app-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Weather App <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/climate-app" target="_blank" rel="noopener"><span data-i18n="proj.code">Code</span><span class="sr-only">: Weather App <span data-i18n="a11y.onGithubNewTab">on GitHub (opens in a new tab)</span></span></a>
                             </div>
                         </div>
                     </article>
                 </div>
                 <p class="more-link">
                     <a href="https://github.com/diegotuestacode?tab=repositories" target="_blank" rel="noopener">
-                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-github"/></svg> More projects on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-github"/></svg> <span data-i18n="proj.more">More projects on GitHub</span><span class="sr-only"> <span data-i18n="a11y.newTab">(opens in a new tab)</span></span>
                     </a>
                 </p>
             </div>
@@ -347,93 +371,93 @@
 
         <section id="education" class="section">
             <div class="container">
-                <h2 class="section__title">Education &amp; certifications</h2>
+                <h2 class="section__title" data-i18n="edu.title">Education &amp; certifications</h2>
                 <div class="edu">
                     <article class="card edu__item reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-cap"/></svg>
                         <div>
-                            <h3>Master's in IT Management and Digital Transformation</h3>
-                            <p>Universidad Tecnológica del Perú (UTP) · Oct 2024 – Oct 2026</p>
+                            <h3 data-i18n="edu.master">Master's in IT Management and Digital Transformation</h3>
+                            <p data-i18n="edu.master.d">Universidad Tecnológica del Perú (UTP) · Oct 2024 – Oct 2026</p>
                         </div>
                     </article>
                     <article class="card edu__item reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-cap"/></svg>
                         <div>
-                            <h3>Systems Engineering</h3>
-                            <p>Universidad Nacional de la Amazonía Peruana (UNAP) · Mar 2015 – Feb 2020</p>
+                            <h3 data-i18n="edu.eng">Systems Engineering</h3>
+                            <p data-i18n="edu.eng.d">Universidad Nacional de la Amazonía Peruana (UNAP) · Mar 2015 – Feb 2020</p>
                         </div>
                     </article>
                 </div>
 
-                <h3 class="subsection__title">Certifications</h3>
+                <h3 class="subsection__title" data-i18n="cert.title">Certifications</h3>
                 <ul class="certs">
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4>GitHub Copilot</h4>
-                            <p>Microsoft · Issued Jan 2026 · Expires Jan 2028</p>
-                            <p class="cert__id">Credential ID CB3796D506E6B3D7</p>
-                            <a class="cert__link" href="https://learn.microsoft.com/en-us/users/diegotuesta-5700/credentials/cb3796d506e6b3d7" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: GitHub Copilot (opens in a new tab)</span></a>
+                            <p data-i18n="cert.copilot.d">Microsoft · Issued Jan 2026 · Expires Jan 2028</p>
+                            <p class="cert__id"><span data-i18n="cert.id">Credential ID</span> CB3796D506E6B3D7</p>
+                            <a class="cert__link" href="https://learn.microsoft.com/en-us/users/diegotuesta-5700/credentials/cb3796d506e6b3d7" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: GitHub Copilot <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4 lang="es">Curso Profesional de Docker</h4>
-                            <p>Código Facilito · Issued Nov 2023</p>
-                            <p class="cert__id">Credential ID 3698b811-0804-44c0-9b3b-7727969ea0e8</p>
-                            <a class="cert__link" href="https://codigofacilito.com/certificates/104337" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Docker (opens in a new tab)</span></a>
+                            <p data-i18n="cert.cf.d">Código Facilito · Issued Nov 2023</p>
+                            <p class="cert__id"><span data-i18n="cert.id">Credential ID</span> 3698b811-0804-44c0-9b3b-7727969ea0e8</p>
+                            <a class="cert__link" href="https://codigofacilito.com/certificates/104337" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Docker <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4 lang="es">Taller de introducción a Jenkins</h4>
-                            <p>Código Facilito · Issued Nov 2023</p>
-                            <p class="cert__id">Credential ID 7cd4c029-45a8-4331-8338-31df02498d21</p>
-                            <a class="cert__link" href="https://codigofacilito.com/certificates/104313" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Jenkins (opens in a new tab)</span></a>
+                            <p data-i18n="cert.cf.d">Código Facilito · Issued Nov 2023</p>
+                            <p class="cert__id"><span data-i18n="cert.id">Credential ID</span> 7cd4c029-45a8-4331-8338-31df02498d21</p>
+                            <a class="cert__link" href="https://codigofacilito.com/certificates/104313" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Jenkins <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4 lang="es">Desarrollo de Aplicaciones Web con React</h4>
-                            <p>Academlo · Issued Jan 2023</p>
-                            <p class="cert__id">Credential ID 76279232838311</p>
-                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/76279232838311" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: React (opens in a new tab)</span></a>
+                            <p data-i18n="cert.academlo.d">Academlo · Issued Jan 2023</p>
+                            <p class="cert__id"><span data-i18n="cert.id">Credential ID</span> 76279232838311</p>
+                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/76279232838311" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: React <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4 lang="es">Fundamentos de Desarrollo Web</h4>
-                            <p>Academlo · Issued Jan 2023</p>
-                            <p class="cert__id">Credential ID 51033404505250</p>
-                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/51033404505250" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Web Development Fundamentals (opens in a new tab)</span></a>
+                            <p data-i18n="cert.academlo.d">Academlo · Issued Jan 2023</p>
+                            <p class="cert__id"><span data-i18n="cert.id">Credential ID</span> 51033404505250</p>
+                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/51033404505250" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Web Development Fundamentals <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4>CCNA: Enterprise Networking, Security, and Automation</h4>
-                            <p>Cisco · Issued Oct 2022</p>
-                            <a class="cert__link" href="https://www.credly.com/badges/6b3a6236-f7f8-4e6c-986e-29eefcddfbcb" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Enterprise Networking (opens in a new tab)</span></a>
+                            <p data-i18n="cert.ccna1.d">Cisco · Issued Oct 2022</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/6b3a6236-f7f8-4e6c-986e-29eefcddfbcb" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Enterprise Networking <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4>CCNA: Switching, Routing, and Wireless Essentials</h4>
-                            <p>Cisco · Issued Apr 2022</p>
-                            <a class="cert__link" href="https://www.credly.com/badges/708da91c-50ee-4ce2-b6b0-9d622387de89" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Switching, Routing, and Wireless (opens in a new tab)</span></a>
+                            <p data-i18n="cert.ccna2.d">Cisco · Issued Apr 2022</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/708da91c-50ee-4ce2-b6b0-9d622387de89" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Switching, Routing, and Wireless <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                     <li class="card cert reveal">
                         <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
                         <div class="cert__body">
                             <h4>CCNA: Introduction to Networks</h4>
-                            <p>Cisco · Issued Nov 2021</p>
-                            <a class="cert__link" href="https://www.credly.com/badges/0a2d7bb3-6de8-4f1c-9d3e-f66e08398733" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Introduction to Networks (opens in a new tab)</span></a>
+                            <p data-i18n="cert.ccna3.d">Cisco · Issued Nov 2021</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/0a2d7bb3-6de8-4f1c-9d3e-f66e08398733" target="_blank" rel="noopener"><span data-i18n="cert.show">Show credential</span> <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Introduction to Networks <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a>
                         </div>
                     </li>
                 </ul>
@@ -443,32 +467,32 @@
         <section id="contact" class="section section--alt">
             <div class="container contact">
                 <div class="contact__intro reveal">
-                    <h2 class="section__title">Let's work together</h2>
-                    <p>Have a project, a role or a question? Send me a message and I'll get back to you soon.</p>
+                    <h2 class="section__title" data-i18n="contact.title">Let's work together</h2>
+                    <p data-i18n="contact.intro">Have a project, a role or a question? Send me a message and I'll get back to you soon.</p>
                     <ul class="contact__links">
                         <li><a href="mailto:diego.productividad@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> diego.productividad@gmail.com</a></li>
-                        <li><a href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> linkedin.com/in/diegotuestacode<span class="sr-only"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://github.com/diegotuestacode" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> github.com/diegotuestacode<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> linkedin.com/in/diegotuestacode<span class="sr-only"> <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a></li>
+                        <li><a href="https://github.com/diegotuestacode" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> github.com/diegotuestacode<span class="sr-only"> <span data-i18n="a11y.newTab">(opens in a new tab)</span></span></a></li>
                     </ul>
                 </div>
                 <form id="formulario" class="form card reveal" novalidate>
                     <div class="form__row">
                         <div class="form__field">
-                            <label for="email_name">Name</label>
-                            <input id="email_name" name="email_name" type="text" autocomplete="name" required>
+                            <label for="email_name" data-i18n="form.name">Name</label>
+                            <input id="email_name" name="email_name" type="text" autocomplete="name" placeholder="Your name" required data-i18n-attr="placeholder:form.name.ph">
                         </div>
                         <div class="form__field">
-                            <label for="email_email">Email</label>
-                            <input id="email_email" name="email_email" type="email" autocomplete="email" required>
+                            <label for="email_email" data-i18n="form.email">Email</label>
+                            <input id="email_email" name="email_email" type="email" autocomplete="email" placeholder="you@example.com" required data-i18n-attr="placeholder:form.email.ph">
                         </div>
                     </div>
                     <div class="form__field">
-                        <label for="email_subject">Subject</label>
-                        <input id="email_subject" name="email_subject" type="text" required>
+                        <label for="email_subject" data-i18n="form.subject">Subject</label>
+                        <input id="email_subject" name="email_subject" type="text" placeholder="What is it about?" required data-i18n-attr="placeholder:form.subject.ph">
                     </div>
                     <div class="form__field">
-                        <label for="email_message">Message</label>
-                        <textarea id="email_message" name="email_message" rows="5" required></textarea>
+                        <label for="email_message" data-i18n="form.message">Message</label>
+                        <textarea id="email_message" name="email_message" rows="5" placeholder="Tell me about your project or role…" required data-i18n-attr="placeholder:form.message.ph"></textarea>
                     </div>
                     <button class="btn btn--primary form__submit" type="submit">
                         <span class="spinner" aria-hidden="true"></span>
@@ -482,11 +506,13 @@
 
     <footer class="footer">
         <div class="container footer__inner">
-            <p>&copy; <span id="year">2026</span> Diego Tuesta · Made with <svg class="icon icon--sm icon--heart" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">love</span> in Peru</p>
-            <a href="#home">Back to top ↑</a>
+            <p>&copy; <span id="year">2026</span> Diego Tuesta · <span data-i18n="footer.madeWith">Made with</span> <svg class="icon icon--sm icon--heart" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only" data-i18n="footer.love">love</span> <span data-i18n="footer.inPeru">in Peru</span></p>
+            <a href="#home" data-i18n="footer.top">Back to top ↑</a>
         </div>
     </footer>
 
+    <script src="./assets/js/i18n-es.js"></script>
+    <script src="./assets/js/i18n.js"></script>
     <script src="./assets/js/vendor/particles.min.js" defer></script>
     <script src="./assets/js/vendor/typed.umd.min.js" defer></script>
     <script src="./assets/js/vendor/emailjs.min.js" defer></script>

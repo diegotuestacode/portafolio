@@ -20,10 +20,15 @@
         color: #e8edf5;
     }
 
-    .toolbar .tbtn:not(.tbtn--primary) {
+    .toolbar .tbtn:not(.tbtn--primary),
+    .toolbar .lang-switch {
         background: #152238;
         border-color: #25375a;
         color: #e8edf5;
+    }
+
+    .toolbar .lang-switch__btn:not([aria-pressed="true"]) {
+        color: #b8c3d6;
     }
 }
 
@@ -81,7 +86,48 @@ a {
 
 .toolbar__actions {
     display: flex;
+    align-items: center;
     gap: .5rem;
+}
+
+.lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+}
+
+.lang-switch__btn {
+    min-width: 2.2rem;
+    height: 1.9rem;
+    padding: 0 .55rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+}
+
+.lang-switch__btn[aria-pressed="true"] {
+    background: var(--accent-bg);
+    color: #fff;
+}
+
+/* Hidden until i18n.js applies a non-English language; the animation is a failsafe if the script never runs */
+.i18n-pending body {
+    visibility: hidden;
+    animation: i18n-failsafe 0s 2s forwards;
+}
+
+@keyframes i18n-failsafe {
+    to {
+        visibility: visible;
+    }
 }
 
 .tbtn {
@@ -293,6 +339,20 @@ a {
     .skills div {
         grid-template-columns: 1fr;
         gap: 0;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: .5rem;
+        padding: .6rem 1rem;
+    }
+
+    .tbtn {
+        padding: .45rem .8rem;
+    }
+
+    .toolbar [data-action="print"] {
+        display: none;
     }
 }
 

@@ -7,6 +7,12 @@
 
     var root = document.documentElement;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i18n = window.I18N || {
+        lang: function () { return 'en'; },
+        t: function (key, en) { return en; },
+        onChange: function () {}
+    };
+    var t = i18n.t;
 
     // Theme
 
@@ -18,8 +24,9 @@
     }
 
     function syncThemeToggle() {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        themeToggle.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+        themeToggle.setAttribute('aria-label', currentTheme() === 'dark'
+            ? t('js.theme.toLight', 'Switch to light theme')
+            : t('js.theme.toDark', 'Switch to dark theme'));
     }
 
     themeToggle.addEventListener('click', function () {
@@ -41,8 +48,9 @@
     function setMenu(open) {
         menu.classList.toggle('is-open', open);
         menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuToggle.setAttribute('aria-label', open ? t('js.menu.close', 'Close menu') : t('js.menu.open', 'Open menu'));
     }
+    setMenu(false);
 
     menuToggle.addEventListener('click', function () {
         setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
@@ -105,10 +113,18 @@
 
     // Typed roles
 
-    if (window.Typed && !reducedMotion) {
+    var TYPED_ROLES = {
+        en: ['Frontend', 'Mobile', 'Backend', 'Full-Stack'],
+        es: ['Frontend', 'Móvil', 'Backend', 'Full-Stack']
+    };
+    var typed = null;
+
+    function startTyped() {
+        if (!window.Typed || reducedMotion) return;
+        if (typed) typed.destroy();
         document.getElementById('text-animated').textContent = '';
-        new Typed('#text-animated', {
-            strings: ['Frontend', 'Mobile', 'Backend', 'Full-Stack'],
+        typed = new Typed('#text-animated', {
+            strings: TYPED_ROLES[i18n.lang()] || TYPED_ROLES.en,
             typeSpeed: 75,
             backSpeed: 50,
             startDelay: 400,
@@ -119,6 +135,7 @@
             cursorChar: '|'
         });
     }
+    startTyped();
 
     // Particles background (re-created on theme change so the color matches)
 
@@ -156,17 +173,29 @@
         window.emailjs.init(EMAILJS_PUBLIC_KEY);
     }
 
-    function setStatus(message, type) {
-        status.textContent = message;
+    var MESSAGES = {
+        invalid: ['js.form.invalid', 'Please fill in every field with a valid email address.'],
+        unavailable: ['js.form.unavailable', 'The form could not load. Please email me at diego.productividad@gmail.com.'],
+        success: ['js.form.success', 'Thanks! Your message was sent. I will contact you soon.'],
+        error: ['js.form.error', 'Sorry, the message could not be sent. Please try again or email me at diego.productividad@gmail.com.']
+    };
+    var lastStatus = null;
+    var sendingNow = false;
+
+    function setStatus(name, type) {
+        lastStatus = name ? { name: name, type: type } : null;
+        status.textContent = name ? t(MESSAGES[name][0], MESSAGES[name][1]) : '';
         status.classList.toggle('is-success', type === 'success');
         status.classList.toggle('is-error', type === 'error');
     }
 
     function setSending(sending) {
+        sendingNow = sending;
         form.classList.toggle('is-sending', sending);
         submitButton.disabled = sending;
-        submitLabel.textContent = sending ? 'Sending…' : 'Send message';
+        submitLabel.textContent = sending ? t('js.form.sending', 'Sending…') : t('js.form.send', 'Send message');
     }
+    setSending(false);
 
     function validate() {
         var firstInvalid = null;
@@ -189,11 +218,11 @@
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         if (!validate()) {
-            setStatus('Please fill in every field with a valid email address.', 'error');
+            setStatus('invalid', 'error');
             return;
         }
         if (!window.emailjs) {
-            setStatus('The form could not load. Please email me at diego.productividad@gmail.com.', 'error');
+            setStatus('unavailable', 'error');
             return;
         }
 
@@ -203,9 +232,9 @@
         window.emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
             .then(function () {
                 form.reset();
-                setStatus('Thanks! Your message was sent. I will contact you soon.', 'success');
+                setStatus('success', 'success');
             }, function () {
-                setStatus('Sorry, the message could not be sent. Please try again or email me at diego.productividad@gmail.com.', 'error');
+                setStatus('error', 'error');
             })
             .then(function () {
                 setSending(false);
@@ -213,4 +242,12 @@
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    i18n.onChange(function () {
+        syncThemeToggle();
+        setMenu(menu.classList.contains('is-open'));
+        setSending(sendingNow);
+        if (lastStatus) setStatus(lastStatus.name, lastStatus.type);
+        startTyped();
+    });
 })();

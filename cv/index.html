@@ -3,20 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diego Tuesta — CV</title>
-    <meta name="description" content="CV of Diego Tuesta, Software Engineer from Peru: Mobile Application Developer at NTT DATA Europe &amp; Latam, previously Frontend Developer at 10Pearls.">
+    <title data-i18n="meta.title">Diego Tuesta — CV</title>
+    <meta name="description" content="CV of Diego Tuesta, Software Engineer from Peru: Mobile Application Developer at NTT DATA Europe &amp; Latam, previously Frontend Developer at 10Pearls." data-i18n-attr="content:meta.description">
     <meta name="author" content="Diego Tuesta">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://projects-diego-tuesta.netlify.app/cv/">
+    <link rel="alternate" hreflang="en" href="https://projects-diego-tuesta.netlify.app/cv/?lang=en">
+    <link rel="alternate" hreflang="es" href="https://projects-diego-tuesta.netlify.app/cv/?lang=es">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0182f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EDT%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var lang = null;
+            try {
+                var param = new URLSearchParams(window.location.search).get('lang');
+                if (param === 'en' || param === 'es') {
+                    lang = param;
+                    localStorage.setItem('lang', param);
+                } else {
+                    lang = localStorage.getItem('lang');
+                }
+            } catch (e) {}
+            if (lang !== 'en' && lang !== 'es') {
+                var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                lang = /^es\b/i.test(browser) ? 'es' : 'en';
+            }
+            root.lang = lang;
+            if (lang !== 'en') root.classList.add('i18n-pending');
+        })();
+    </script>
     <link rel="stylesheet" href="./cv.css">
 </head>
 <body>
-    <nav class="toolbar" aria-label="CV actions">
-        <a class="toolbar__back" href="../">← Portfolio</a>
+    <nav class="toolbar" aria-label="CV actions" data-i18n-attr="aria-label:a11y.toolbar">
+        <a class="toolbar__back" href="../" data-i18n="toolbar.back">← Portfolio</a>
         <div class="toolbar__actions">
-            <button class="tbtn" type="button" onclick="window.print()">Print</button>
-            <a class="tbtn tbtn--primary" href="./Diego-Tuesta-CV.pdf" download>Download PDF</a>
+            <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.language">
+                <button class="lang-switch__btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                <button class="lang-switch__btn" type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+            </div>
+            <button class="tbtn" type="button" data-action="print" data-i18n="toolbar.print">Print</button>
+            <a class="tbtn tbtn--primary" href="./Diego-Tuesta-CV.pdf" download data-i18n="toolbar.download" data-i18n-attr="href:cv.pdfHref">Download PDF</a>
         </div>
     </nav>
 
@@ -24,10 +51,10 @@
         <header class="cv-header">
             <div>
                 <h1>Diego <span>Tuesta</span></h1>
-                <p class="cv-title">Software Engineer · Mobile &amp; Frontend Developer</p>
+                <p class="cv-title" data-i18n="cv.title">Software Engineer · Mobile &amp; Frontend Developer</p>
             </div>
             <ul class="cv-contact">
-                <li>Peru</li>
+                <li data-i18n="cv.country">Peru</li>
                 <li><a href="mailto:diego.productividad@gmail.com">diego.productividad@gmail.com</a></li>
                 <li><a href="https://www.linkedin.com/in/diegotuestacode/">linkedin.com/in/diegotuestacode</a></li>
                 <li><a href="https://github.com/diegotuestacode">github.com/diegotuestacode</a></li>
@@ -36,8 +63,8 @@
         </header>
 
         <section class="cv-section">
-            <h2>Profile</h2>
-            <p>
+            <h2 data-i18n="h.profile">Profile</h2>
+            <p data-i18n="profile">
                 Systems Engineer with 5+ years of experience in IT, currently building React Native features for a
                 Super App at NTT DATA Europe &amp; Latam. Experienced with Angular, React, TypeScript and Node.js across
                 banking, telecommunications and public-sector projects. Proactive, adaptable and a strong team player,
@@ -46,137 +73,141 @@
         </section>
 
         <section class="cv-section">
-            <h2>Experience</h2>
+            <h2 data-i18n="h.experience">Experience</h2>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>Mobile Application Developer <span>· NTT DATA Europe &amp; Latam</span></h3>
-                    <p class="job__date">Dec 2025 – Present · Peru</p>
+                    <h3 data-i18n="ntt.title">Mobile Application Developer <span>· NTT DATA Europe &amp; Latam</span></h3>
+                    <p class="job__date" data-i18n="ntt.date">Dec 2025 – Present · Peru</p>
                 </div>
                 <ul>
-                    <li>Develop React Native features for a Super App used by thousands of users.</li>
-                    <li>Build reusable components that shorten development time.</li>
-                    <li>Contribute to a Mini App–based architecture.</li>
-                    <li>Integrate REST APIs and manage state with Zustand.</li>
+                    <li data-i18n="ntt.1">Develop React Native features for a Super App used by thousands of users.</li>
+                    <li data-i18n="ntt.2">Build reusable components that shorten development time.</li>
+                    <li data-i18n="ntt.3">Contribute to a Mini App–based architecture.</li>
+                    <li data-i18n="ntt.4">Integrate REST APIs and manage state with Zustand.</li>
                 </ul>
             </article>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>Frontend Developer <span>· 10Pearls</span></h3>
-                    <p class="job__date">Sep 2024 – Aug 2025 · Peru</p>
+                    <h3 data-i18n="10p.title">Frontend Developer <span>· 10Pearls</span></h3>
+                    <p class="job__date" data-i18n="10p.date">Sep 2024 – Aug 2025 · Peru</p>
                 </div>
-                <p class="job__client">Client: Banco Azteca México</p>
+                <p class="job__client" data-i18n="10p.client">Client: Banco Azteca México</p>
                 <ul>
-                    <li>Designed, developed and implemented web applications and internal systems.</li>
-                    <li>Collaborated with the development team to integrate frontend and backend components efficiently.</li>
-                    <li>Built interactive user interfaces with Angular, TypeScript and Ionic, improving usability and accessibility.</li>
-                    <li>Developed and maintained server-side services with Node.js and Express.</li>
-                    <li>Took part in the full software development lifecycle: analysis, design, implementation, testing and maintenance.</li>
-                    <li>Contributed to backend services using Angular Universal and Axios.</li>
-                    <li>Ensured software quality with automated unit, integration, regression and E2E tests, achieving high coverage and reducing production defects.</li>
-                    <li>Deployed and integrated changes in AWS environments, using S3 for storage and application distribution.</li>
+                    <li data-i18n="10p.1">Designed, developed and implemented web applications and internal systems.</li>
+                    <li data-i18n="10p.2">Collaborated with the development team to integrate frontend and backend components efficiently.</li>
+                    <li data-i18n="10p.3">Built interactive user interfaces with Angular, TypeScript and Ionic, improving usability and accessibility.</li>
+                    <li data-i18n="10p.4">Developed and maintained server-side services with Node.js and Express.</li>
+                    <li data-i18n="10p.5">Took part in the full software development lifecycle: analysis, design, implementation, testing and maintenance.</li>
+                    <li data-i18n="10p.6">Contributed to backend services using Angular Universal and Axios.</li>
+                    <li data-i18n="10p.7">Ensured software quality with automated unit, integration, regression and E2E tests, achieving high coverage and reducing production defects.</li>
+                    <li data-i18n="10p.8">Deployed and integrated changes in AWS environments, using S3 for storage and application distribution.</li>
                 </ul>
             </article>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>Developer I <span>· Avatar Global</span></h3>
-                    <p class="job__date">Nov 2023 – Oct 2024 · Lima, Peru</p>
+                    <h3 data-i18n="avatar.title">Developer I <span>· Avatar Global</span></h3>
+                    <p class="job__date" data-i18n="avatar.date">Nov 2023 – Oct 2024 · Lima, Peru</p>
                 </div>
-                <p class="job__client">Client: Claro Colombia · HCL Commerce</p>
+                <p class="job__client" data-i18n="avatar.client">Client: Claro Colombia · HCL Commerce</p>
                 <ul>
-                    <li>Developed software components to the agreed standards and deadlines.</li>
-                    <li>Fixed issues found during certification so a quality product reached the client on time.</li>
-                    <li>Implemented and ran performance-testing scenarios to the agreed standards and deadlines.</li>
-                    <li>Researched technologies and tools to stay current and propose improvements.</li>
+                    <li data-i18n="avatar.1">Developed software components to the agreed standards and deadlines.</li>
+                    <li data-i18n="avatar.2">Fixed issues found during certification so a quality product reached the client on time.</li>
+                    <li data-i18n="avatar.3">Implemented and ran performance-testing scenarios to the agreed standards and deadlines.</li>
+                    <li data-i18n="avatar.4">Researched technologies and tools to stay current and propose improvements.</li>
                 </ul>
             </article>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>Full-Stack Developer (Professional Intern) <span>· Caja Maynas</span></h3>
-                    <p class="job__date">May 2023 – Nov 2023 · Iquitos, Peru</p>
+                    <h3 data-i18n="caja.title">Full-Stack Developer (Professional Intern) <span>· Caja Maynas</span></h3>
+                    <p class="job__date" data-i18n="caja.date">May 2023 – Nov 2023 · Iquitos, Peru</p>
                 </div>
                 <ul>
-                    <li>Professional internship in full-stack development with JavaScript, Node.js, React, Angular, Java, SQL, .NET and Git.</li>
+                    <li data-i18n="caja.1">Professional internship in full-stack development with JavaScript, Node.js, React, Angular, Java, SQL, .NET and Git.</li>
                 </ul>
             </article>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>FISE Coordinator / Supervisor <span>· Electro Oriente S.A.</span></h3>
-                    <p class="job__date">Jun 2022 – Feb 2023 · Iquitos, Peru</p>
+                    <h3 data-i18n="eo.title">FISE Coordinator / Supervisor <span>· Electro Oriente S.A.</span></h3>
+                    <p class="job__date" data-i18n="eo.date">Jun 2022 – Feb 2023 · Iquitos, Peru</p>
                 </div>
                 <ul>
-                    <li>FISE Supervisor (Jun – Aug 2022), then FISE Coordinator (Aug 2022 – Feb 2023).</li>
-                    <li>Grew the number of customers and partners of the program.</li>
-                    <li>Led improvements to the per-branch receipt generation system.</li>
+                    <li data-i18n="eo.1">FISE Supervisor (Jun – Aug 2022), then FISE Coordinator (Aug 2022 – Feb 2023).</li>
+                    <li data-i18n="eo.2">Grew the number of customers and partners of the program.</li>
+                    <li data-i18n="eo.3">Led improvements to the per-branch receipt generation system.</li>
                 </ul>
             </article>
 
             <article class="job">
                 <div class="job__head">
-                    <h3>IT Analyst <span>· Dirección Regional de Educación de Loreto (DREL)</span></h3>
-                    <p class="job__date">Jul 2020 – Dec 2021 · Loreto, Peru</p>
+                    <h3 data-i18n="drel.title">IT Analyst <span>· Dirección Regional de Educación de Loreto (DREL)</span></h3>
+                    <p class="job__date" data-i18n="drel.date">Jul 2020 – Dec 2021 · Loreto, Peru</p>
                 </div>
                 <ul>
-                    <li>Defined the objectives of software programs, their data sources and the controls required to process them.</li>
-                    <li>Created diagrams and defined the sequence for recording and processing data.</li>
-                    <li>Designed data-processing system projects based on the organization's needs.</li>
-                    <li>Programmed and supervised the implementation of electronic data-processing systems.</li>
-                    <li>Monitored equipment operation and the quality of processed documents.</li>
-                    <li>Ran feasibility and applicability studies for automated systems and recommended improvements and new techniques.</li>
-                    <li>Tested the programs I built to detect and fix errors and deficiencies.</li>
-                    <li>Corrected inconsistencies in the data to be processed and tracked program execution times.</li>
-                    <li>Carried out other duties assigned by my direct supervisor within the scope of the role.</li>
+                    <li data-i18n="drel.1">Defined the objectives of software programs, their data sources and the controls required to process them.</li>
+                    <li data-i18n="drel.2">Created diagrams and defined the sequence for recording and processing data.</li>
+                    <li data-i18n="drel.3">Designed data-processing system projects based on the organization's needs.</li>
+                    <li data-i18n="drel.4">Programmed and supervised the implementation of electronic data-processing systems.</li>
+                    <li data-i18n="drel.5">Monitored equipment operation and the quality of processed documents.</li>
+                    <li data-i18n="drel.6">Ran feasibility and applicability studies for automated systems and recommended improvements and new techniques.</li>
+                    <li data-i18n="drel.7">Tested the programs I built to detect and fix errors and deficiencies.</li>
+                    <li data-i18n="drel.8">Corrected inconsistencies in the data to be processed and tracked program execution times.</li>
+                    <li data-i18n="drel.9">Carried out other duties assigned by my direct supervisor within the scope of the role.</li>
                 </ul>
             </article>
         </section>
 
         <section class="cv-section">
-            <h2>Skills</h2>
+            <h2 data-i18n="h.skills">Skills</h2>
             <dl class="skills">
-                <div><dt>Mobile &amp; frontend</dt><dd>React Native, Zustand, Ionic, Angular, React, Next.js, Redux, TypeScript, JavaScript, HTML, CSS, Tailwind, Bootstrap</dd></div>
-                <div><dt>Backend &amp; data</dt><dd>Node.js, Express, Java, Spring Boot, .NET, PHP, REST APIs, JWT, SQL, PostgreSQL, Oracle DB</dd></div>
-                <div><dt>Cloud, quality &amp; tools</dt><dd>AWS S3, Docker, Jenkins, unit / integration / E2E testing, performance testing, HCL Commerce, Git, GitHub, GitHub Copilot</dd></div>
-                <div><dt>Soft skills</dt><dd>Teamwork, working under pressure, fast learning, leadership, adaptability</dd></div>
+                <div><dt data-i18n="skills.mobile">Mobile &amp; frontend</dt><dd>React Native, Zustand, Ionic, Angular, React, Next.js, Redux, TypeScript, JavaScript, HTML, CSS, Tailwind, Bootstrap</dd></div>
+                <div><dt data-i18n="skills.backend">Backend &amp; data</dt><dd data-i18n="skills.backend.d">Node.js, Express, Java, Spring Boot, .NET, PHP, REST APIs, JWT, SQL, PostgreSQL, Oracle DB</dd></div>
+                <div><dt data-i18n="skills.tools">Cloud, quality &amp; tools</dt><dd data-i18n="skills.tools.d">AWS S3, Docker, Jenkins, unit / integration / E2E testing, performance testing, HCL Commerce, Git, GitHub, GitHub Copilot</dd></div>
+                <div><dt data-i18n="skills.soft">Soft skills</dt><dd data-i18n="skills.soft.d">Teamwork, working under pressure, fast learning, leadership, adaptability</dd></div>
             </dl>
         </section>
 
         <section class="cv-section">
-            <h2>Education</h2>
+            <h2 data-i18n="h.education">Education</h2>
             <article class="edu">
-                <h3>Master's in IT Management and Digital Transformation</h3>
-                <p>Universidad Tecnológica del Perú (UTP) · Oct 2024 – Oct 2026</p>
+                <h3 data-i18n="edu.master">Master's in IT Management and Digital Transformation</h3>
+                <p data-i18n="edu.master.d">Universidad Tecnológica del Perú (UTP) · Oct 2024 – Oct 2026</p>
             </article>
             <article class="edu">
-                <h3>Systems Engineering</h3>
-                <p>Universidad Nacional de la Amazonía Peruana (UNAP) · Mar 2015 – Feb 2020</p>
+                <h3 data-i18n="edu.eng">Systems Engineering</h3>
+                <p data-i18n="edu.eng.d">Universidad Nacional de la Amazonía Peruana (UNAP) · Mar 2015 – Feb 2020</p>
             </article>
         </section>
 
         <section class="cv-section">
-            <h2>Certifications</h2>
+            <h2 data-i18n="h.certs">Certifications</h2>
             <ul class="certs">
-                <li><a href="https://learn.microsoft.com/en-us/users/diegotuesta-5700/credentials/cb3796d506e6b3d7">GitHub Copilot</a> — Microsoft · Jan 2026 (expires Jan 2028)</li>
-                <li><a href="https://codigofacilito.com/certificates/104337" lang="es">Curso Profesional de Docker</a> — Código Facilito · Nov 2023</li>
-                <li><a href="https://codigofacilito.com/certificates/104313" lang="es">Taller de introducción a Jenkins</a> — Código Facilito · Nov 2023</li>
-                <li><a href="https://certificates.academlo.com/en/verify/76279232838311" lang="es">Desarrollo de Aplicaciones Web con React</a> — Academlo · Jan 2023</li>
-                <li><a href="https://certificates.academlo.com/en/verify/51033404505250" lang="es">Fundamentos de Desarrollo Web</a> — Academlo · Jan 2023</li>
-                <li><a href="https://www.credly.com/badges/6b3a6236-f7f8-4e6c-986e-29eefcddfbcb">CCNA: Enterprise Networking, Security, and Automation</a> — Cisco · Oct 2022</li>
-                <li><a href="https://www.credly.com/badges/708da91c-50ee-4ce2-b6b0-9d622387de89">CCNA: Switching, Routing, and Wireless Essentials</a> — Cisco · Apr 2022</li>
-                <li><a href="https://www.credly.com/badges/0a2d7bb3-6de8-4f1c-9d3e-f66e08398733">CCNA: Introduction to Networks</a> — Cisco · Nov 2021</li>
+                <li><a href="https://learn.microsoft.com/en-us/users/diegotuesta-5700/credentials/cb3796d506e6b3d7">GitHub Copilot</a> — Microsoft · <span data-i18n="date.jan-2026-expires-jan-2028">Jan 2026 (expires Jan 2028)</span></li>
+                <li><a href="https://codigofacilito.com/certificates/104337" lang="es">Curso Profesional de Docker</a> — Código Facilito · <span data-i18n="date.nov-2023">Nov 2023</span></li>
+                <li><a href="https://codigofacilito.com/certificates/104313" lang="es">Taller de introducción a Jenkins</a> — Código Facilito · <span data-i18n="date.nov-2023">Nov 2023</span></li>
+                <li><a href="https://certificates.academlo.com/en/verify/76279232838311" lang="es">Desarrollo de Aplicaciones Web con React</a> — Academlo · <span data-i18n="date.jan-2023">Jan 2023</span></li>
+                <li><a href="https://certificates.academlo.com/en/verify/51033404505250" lang="es">Fundamentos de Desarrollo Web</a> — Academlo · <span data-i18n="date.jan-2023">Jan 2023</span></li>
+                <li><a href="https://www.credly.com/badges/6b3a6236-f7f8-4e6c-986e-29eefcddfbcb">CCNA: Enterprise Networking, Security, and Automation</a> — Cisco · <span data-i18n="date.oct-2022">Oct 2022</span></li>
+                <li><a href="https://www.credly.com/badges/708da91c-50ee-4ce2-b6b0-9d622387de89">CCNA: Switching, Routing, and Wireless Essentials</a> — Cisco · <span data-i18n="date.apr-2022">Apr 2022</span></li>
+                <li><a href="https://www.credly.com/badges/0a2d7bb3-6de8-4f1c-9d3e-f66e08398733">CCNA: Introduction to Networks</a> — Cisco · <span data-i18n="date.nov-2021">Nov 2021</span></li>
             </ul>
         </section>
 
         <section class="cv-section">
-            <h2>Selected projects</h2>
+            <h2 data-i18n="h.projects">Selected projects</h2>
             <ul class="projects">
-                <li><a href="https://mundochachapoyas.pe/">Mundo Chachapoyas</a> — tourism portal for the Amazonas region of Peru (React, Tailwind, React Router, Cognito).</li>
-                <li><a href="https://pokedex-diego-tuesta.netlify.app/">Pokédex</a> — large public API with pagination and autocomplete search (React, Redux).</li>
+                <li><a href="https://mundochachapoyas.pe/">Mundo Chachapoyas</a> <span data-i18n="proj.mundo">— tourism portal for the Amazonas region of Peru (React, Tailwind, React Router, Cognito).</span></li>
+                <li><a href="https://pokedex-diego-tuesta.netlify.app/">Pokédex</a> <span data-i18n="proj.pokedex">— large public API with pagination and autocomplete search (React, Redux).</span></li>
             </ul>
         </section>
     </main>
+
+    <script src="./cv-es.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="./cv.js"></script>
 </body>
 </html>

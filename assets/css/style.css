@@ -95,6 +95,18 @@ strong {
     display: none;
 }
 
+/* Hidden until i18n.js applies a non-English language; the animation is a failsafe if the script never runs */
+.i18n-pending body {
+    visibility: hidden;
+    animation: i18n-failsafe 0s 2s forwards;
+}
+
+@keyframes i18n-failsafe {
+    to {
+        visibility: visible;
+    }
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -237,6 +249,39 @@ strong {
 
 [data-theme="light"] .theme-toggle .icon--moon {
     display: block;
+}
+
+.lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+}
+
+.lang-switch__btn {
+    min-width: 2.2rem;
+    height: 1.9rem;
+    padding: 0 .55rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.lang-switch__btn:hover {
+    color: var(--text);
+}
+
+.lang-switch__btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-contrast);
 }
 
 .menu-toggle {
