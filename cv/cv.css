@@ -369,7 +369,7 @@ a {
 
     body {
         font-size: 9.5pt;
-        line-height: 1.4;
+        line-height: 1.35;
         background: #fff;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -407,7 +407,7 @@ a {
     }
 
     .cv-section {
-        margin-top: .9rem;
+        margin-top: .8rem;
     }
 
     .cv-section h2 {
@@ -415,7 +415,7 @@ a {
     }
 
     .job + .job {
-        margin-top: .7rem;
+        margin-top: .6rem;
     }
 
     .certs {
