@@ -1,299 +1,492 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Portafolio de Diego Tuesta, Ingeniero de sistemas con mas de 2 años de experiencia en el desarrollo web.">
-    <meta name="keywords" content="Portafolio Diego Tuesta, CV Diego Tuesta, Frontend Developer, BackEnd developer, Desarrollador web">
-    <meta name="author" content="Diego Tuesta - diego.productividad@gmail.com" />
-    <meta name="robots" content="index"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack</title>
+    <meta name="description" content="Portfolio of Diego Tuesta, Systems Engineer from Peru with 5+ years of experience in IT. Mobile Application Developer at NTT DATA Europe &amp; Latam, previously Frontend Developer at 10Pearls. Angular, React, React Native, TypeScript and Node.js.">
+    <meta name="keywords" content="Diego Tuesta, portfolio, CV, Software Engineer, Frontend Developer, Mobile Application Developer, Full-Stack Developer, Angular, React, React Native, TypeScript, Node.js, Peru">
+    <meta name="author" content="Diego Tuesta">
+    <meta name="robots" content="index, follow">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Diego Tuesta — Software Engineer | Frontend · Mobile · Full-Stack">
+    <meta property="og:description" content="Mobile Application Developer at NTT DATA Europe &amp; Latam. Angular, React, React Native, TypeScript and Node.js.">
+    <meta property="og:url" content="https://projects-diego-tuesta.netlify.app/">
+    <link rel="canonical" href="https://projects-diego-tuesta.netlify.app/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0182f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EDT%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme = 'dark';
+            try {
+                theme = localStorage.getItem('theme') ||
+                    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            } catch (e) {}
+            root.setAttribute('data-theme', theme);
+            root.classList.add('js');
+        })();
+    </script>
     <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-    <title>Diego Tuesta - Portafolio</title>
 </head>
 <body>
-    <div class="loa"> <div class="lds-facebook"><div></div><div></div><div></div></div></div>
-   
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></g></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></g></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></g></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+        <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.5 7 23l5-3 5 3-1.2-9.5"/></g></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="header">
-        <nav class="navbar">
-            <div class="navbar__logo">
-                <h2>D<span>T</span> </h2>
-            </div>
-            <div class="navbar__menu">
-                <button class="btn--close">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <ul class="navbar__list" >
-                    <li class="navbar--item">
-                        <a  href="#home">Home</a>
-                        <a  href="#skills">Skills</a>
-                        <a  href="#projects">Projects</a>
-                        <a  href="#contact">Contact</a>
-                        <a  href="https://cv-diego-tuesta.netlify.app/" target="_blank">CV web</a>
-                        <!-- <a  href="./assets/cv/DIEGO TUESTA CV - V11FS.pdf" download="Diego-Tuesta-CV">CV file</a> -->
-                    </li>
-                    <!-- <li class="navbar--item"></li>
-                    <li class="navbar--item"></li>
-                    <li class="navbar--item"></li> -->
+        <nav class="navbar container" aria-label="Main">
+            <a class="logo" href="#home" aria-label="Diego Tuesta, back to top">D<span>T</span></a>
+
+            <div class="navbar__menu" id="nav-menu">
+                <ul class="navbar__list">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://cv-diego-tuesta.netlify.app/" target="_blank" rel="noopener">CV <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">(opens in a new tab)</span></a></li>
                 </ul>
             </div>
-           <div class="navbar__buttons">
-                <a href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" class="navbar__btn btn--linkedin"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/diegotuestacode/" target="_blank" class="navbar__btn btn--github"><i class="fa-brands fa-github"></i></a>
-                <!-- <a class="navbar__btn btn--dark"><i id="dark" class="fa-solid fa-moon"></i></a> -->
-                <a class="navbar__btn btn--menu"><i class="fa-solid fa-ellipsis-vertical"></i></a>
-           </div>
-        
+
+            <div class="navbar__actions">
+                <a class="icon-btn" href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                </a>
+                <a class="icon-btn" href="https://github.com/diegotuestacode" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                </a>
+                <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
+                    <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <button class="icon-btn menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu">
+                    <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+                    <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <main id="home" class="container">
-        <section id="particles-js"></section>
-        <section class="portada">
-            <div class="portada__logo">
-                <img src="./assets/img/dt.jpg">
-            </div>
-            <div class="portada__title">
-                <div class="title">
-                    <h1>DIEGO <span>TUESTA</span></h1>
-                    <h2>Developer at 10Pearls</h2>
+    <main id="main">
+        <section id="home" class="hero">
+            <div id="particles-js" class="hero__particles" aria-hidden="true"></div>
+            <div class="container hero__inner">
+                <img class="hero__photo" src="./assets/img/diego-tuesta.webp" alt="Portrait of Diego Tuesta" width="480" height="480">
+                <div class="hero__text">
+                    <p class="eyebrow">Hi, I'm</p>
+                    <h1 class="hero__name">Diego <span>Tuesta</span></h1>
+                    <p class="hero__role">Software Engineer · Mobile Application Developer at <strong>NTT DATA Europe &amp; Latam</strong></p>
+                    <p class="hero__typed">
+                        <span class="sr-only">Frontend, Mobile, Backend and Full-Stack developer.</span>
+                        <span aria-hidden="true"><span id="text-animated">Full-Stack</span> developer</span>
+                    </p>
+                    <p class="hero__meta">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> Peru · 5+ years in IT
+                    </p>
+                    <div class="hero__cta">
+                        <a class="btn btn--primary" href="#contact">Contact me</a>
+                        <a class="btn btn--ghost" href="https://cv-diego-tuesta.netlify.app/" target="_blank" rel="noopener">
+                            <svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"/></svg> View CV<span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </div>
                 </div>
-                
-                <!-- <h2 id="text-animated"><span>FullStack | FrondEnd | BackEnd</span></h2> -->
-                <div class="animated">
-                    <div id="text-animated"></div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container about">
+                <h2 class="section__title">About me</h2>
+                <div class="about__grid">
+                    <div class="about__text reveal">
+                        <p>
+                            I'm a <strong>Systems Engineer</strong> from Peru with more than <strong>5 years of experience in IT</strong>,
+                            currently working as a <strong>Mobile Application Developer at NTT DATA Europe &amp; Latam</strong>.
+                            I build web and mobile applications and internal systems with <strong>Angular, React, React Native, TypeScript and Node.js</strong>
+                            for clients in banking, telecommunications and tourism.
+                        </p>
+                        <p>
+                            I take initiative, adapt quickly and enjoy working in teams. I'm constantly learning and researching
+                            new ways to get the work done, and I challenge myself every day to reach the goals I set.
+                            I'm currently completing a <strong>Master's in IT Management and Digital Transformation</strong> at UTP.
+                        </p>
+                    </div>
+                    <ul class="stats reveal" aria-label="Highlights">
+                        <li class="stat"><span class="stat__value">5+</span><span class="stat__label">years in IT</span></li>
+                        <li class="stat"><span class="stat__value">3+</span><span class="stat__label">years building software professionally</span></li>
+                        <li class="stat"><span class="stat__value">4</span><span class="stat__label">companies as a developer</span></li>
+                    </ul>
                 </div>
-                
             </div>
         </section>
-        <section class="about">
-            <p>
-                I am a Systems Engineer with more than 2 years as a <span>Full-Stack Developer,</span> during which time I have been building projects and implementing daily <span>solutions based on cases.</span> I seek to be at the forefront every day, making my work <span>visually and functionally</span> satisfy the trends and needs that users and clients seek over time.
-                
-            </p>
-        </section>
-    
 
-        <section  id="skills" class="skills">
-            <h2>SKILLS</h2>
-            <div class="skills__content">
-                <article class="skill">
-                    <h2>Technologies</h2>
-                    <div class="card">
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> ReactJs</span>
-                            <span>Intermediate</span>
+        <section id="experience" class="section section--alt">
+            <div class="container">
+                <h2 class="section__title">Experience</h2>
+                <ol class="timeline">
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>Mobile Application Developer <span class="at">· NTT DATA Europe &amp; Latam</span></h3>
+                            <p class="timeline__date"><time datetime="2025-12">Dec 2025</time> – Present · Peru</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> NextJs</span>
-                            <span>Intermediate</span>
+                        <span class="badge">Current</span>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>Frontend Developer <span class="at">· 10Pearls</span></h3>
+                            <p class="timeline__date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-08">Aug 2025</time> · Peru · Client: Banco Azteca México</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> NodeJS</span>
-                            <span>Intermediate</span>
+                        <ul class="timeline__list">
+                            <li>Designed, built and shipped web applications and internal systems.</li>
+                            <li>Built interactive, accessible interfaces with Angular, TypeScript and Ionic.</li>
+                            <li>Developed and maintained server-side services with Node.js and Express; contributed to Angular Universal services.</li>
+                            <li>Raised quality with automated unit, integration, regression and E2E tests, reducing production defects.</li>
+                            <li>Deployed and integrated changes on AWS, using S3 for storage and application distribution.</li>
+                        </ul>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Angular</li><li>TypeScript</li><li>Ionic</li><li>Node.js</li><li>Express</li><li>AWS S3</li><li>Testing</li>
+                        </ul>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>Developer I <span class="at">· Avatar Global</span></h3>
+                            <p class="timeline__date"><time datetime="2023-11">Nov 2023</time> – <time datetime="2024-10">Oct 2024</time> · Lima, Peru · Client: Claro Colombia</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> JavaScript</span>
-                            <span>Experienced</span>
+                        <ul class="timeline__list">
+                            <li>Developed software components on HCL Commerce to the agreed standards and deadlines.</li>
+                            <li>Fixed issues found during certification so releases reached the client on time and with quality.</li>
+                            <li>Implemented and ran performance-testing scenarios.</li>
+                            <li>Researched new technologies and tools to propose improvements.</li>
+                        </ul>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>HCL Commerce</li><li>Java</li><li>Node.js</li><li>React</li><li>Next.js</li><li>Oracle DB</li><li>REST APIs</li>
+                        </ul>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>Full-Stack Developer (Professional Intern) <span class="at">· Caja Maynas</span></h3>
+                            <p class="timeline__date"><time datetime="2023-05">May 2023</time> – <time datetime="2023-11">Nov 2023</time> · Iquitos, Peru</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> PHP</span>
-                            <span>Intermediate</span>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>JavaScript</li><li>Node.js</li><li>React</li><li>Angular</li><li>Java</li><li>.NET</li><li>SQL</li>
+                        </ul>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>FISE Coordinator / Supervisor <span class="at">· Electro Oriente S.A.</span></h3>
+                            <p class="timeline__date"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-02">Feb 2023</time> · Iquitos, Peru</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> CSS</span>
-                            <span>Intermediate</span>
+                        <ul class="timeline__list">
+                            <li>FISE Supervisor (Jun – Aug 2022), then FISE Coordinator (Aug 2022 – Feb 2023).</li>
+                            <li>Grew the number of customers and partners of the program.</li>
+                            <li>Led improvements to the per-branch receipt generation system.</li>
+                        </ul>
+                    </li>
+                    <li class="timeline__item reveal">
+                        <div class="timeline__head">
+                            <h3>IT Analyst <span class="at">· Dirección Regional de Educación de Loreto</span></h3>
+                            <p class="timeline__date"><time datetime="2020-07">Jul 2020</time> – <time datetime="2021-12">Dec 2021</time> · Loreto, Peru</p>
                         </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> HTML</span>
-                            <span>Experienced</span>
-                        </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> Bootstrap</span>
-                            <span>Intermediate</span>
-                        </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> Redux</span>
-                            <span>Intermediate</span>
-                        </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> Git</span>
-                            <span>Experienced</span>
-                        </div>
-                        <div class="card--item">
-                            <span><i class="fa-solid fa-check-to-slot"></i> SQL</span>
-                            <span>Experienced</span>
-                        </div>
-                    </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-                </article>
-                <article class="skill__soft">
-                    <h2>Soft Skills</h2>
-                    <div class="card2">
-                        <div class="card--item2">
-                            <span><i class="fa-solid fa-user-check"></i> Team work </span>
-                            <span>I like to collaborate and learn.</span>
-                        </div>
-                        <div class="card--item2">
-                            <span><i class="fa-solid fa-user-check"></i> Work under pressure </span>
-                            <span>I can recognise risks and act accordingly</span>
-                        </div>
-                        <div class="card--item2">
-                            <span><i class="fa-solid fa-user-check"></i> Fast learner </span>
-                            <span>I'm resoursfull and learn fast with practice</span>
-                        </div>
-                        <div class="card--item2">
-                            <span><i class="fa-solid fa-user-check"></i> Leadership </span>
-                            <span>Learned thru my work and social life</span>
-                        </div>
-                        <div class="card--item2">
-                            <span><i class="fa-solid fa-user-check"></i> Simple minded </span>
-                            <span>I love reinventing the wheel but I always try to keep a simple aproach to problems</span>
-                        </div>
-                </article>
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section__title">Skills</h2>
+                <div class="skills">
+                    <article class="card reveal">
+                        <h3>Frontend &amp; mobile</h3>
+                        <ul class="tags">
+                            <li>Mobile app development</li><li>React Native</li><li>Ionic</li><li>Angular</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li>
+                        </ul>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Backend &amp; data</h3>
+                        <ul class="tags">
+                            <li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>.NET</li><li>PHP</li><li>REST APIs</li><li>JWT</li><li>SQL</li><li>PostgreSQL</li><li>Oracle DB</li>
+                        </ul>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Cloud, quality &amp; tools</h3>
+                        <ul class="tags">
+                            <li>AWS S3</li><li>Docker</li><li>Jenkins</li><li>Unit &amp; E2E testing</li><li>Performance testing</li><li>HCL Commerce</li><li>Git</li><li>GitHub</li><li>GitHub Copilot</li>
+                        </ul>
+                    </article>
+                    <article class="card card--wide reveal">
+                        <h3>Soft skills</h3>
+                        <dl class="soft">
+                            <div><dt>Teamwork</dt><dd>I like to collaborate and learn from others.</dd></div>
+                            <div><dt>Working under pressure</dt><dd>I recognize risks early and act accordingly.</dd></div>
+                            <div><dt>Fast learner</dt><dd>I'm resourceful and learn quickly through practice.</dd></div>
+                            <div><dt>Leadership</dt><dd>Learned through my work and social life.</dd></div>
+                            <div><dt>Simplicity</dt><dd>I enjoy exploring new ideas, but I always keep a simple approach to problems.</dd></div>
+                        </dl>
+                    </article>
+                </div>
             </div>
         </section>
-        
-        <section id="projects"  class="projects">
-            <h2>PROJECTS</h2>
-            <div class="projects-container">
-                <article class="card-project">
-                    <div class="card__img">
-                        <img src="./assets/img/mundo-m.PNG" alt="mundo chachapoyas - Diego Tuesta">
-                        <img src="./assets/img/mundo-w.PNG" alt="mundo chachapoyas - Diego Tuesta">
-                    </div>
-                    <div class="card__content--project">
-                        <h2>Mundo Chachapoyas</h2>
-                        <p>
-                            Web portal that promotes tourism in the Amazonas region, Peru. Where you can find references for accommodation, services, experiences, attractions and typical dishes of the area.
-                        </p>
-                        <span>ReactJs|Tailwind|React Hooks|React Router|CSS|Axios|Cognito Authenticator</span>
-                        <div class="btn__projects">
-                            <a href="https://mundochachapoyas.pe/" target="_blank">Demo</a>
-                            <a href="#" target="_blank">Repo</a>
+
+        <section id="projects" class="section section--alt">
+            <div class="container">
+                <h2 class="section__title">Projects</h2>
+                <div class="projects">
+                    <article class="project reveal">
+                        <div class="project__media">
+                            <img src="./assets/img/mundo-w.webp" alt="Mundo Chachapoyas home page on desktop" width="1200" height="603" loading="lazy" decoding="async">
+                            <img class="project__phone" src="./assets/img/mundo-m.webp" alt="" width="360" height="779" loading="lazy" decoding="async">
                         </div>
-                    </div>
-                </article>
-                <article class="card-project">
-                    <div class="card__img">
-                        <img src="./assets/img/shop-m.png" alt="ECommerce - Diego Tuesta">
-                        <img src="./assets/img/shop-w.png" alt="ECommerce - Diego Tuesta">
-                    </div>
-                    <div class="card__content--project">
-                        <h2>E-Commerce</h2>
-                        <p>
-                            Fully functional online store, allows you to create an account and log in with it from any device, add products in quantities to your cart, simulate the purchase of it, edit it and consult your history of purchases, you and your products will be remembered.
-                        </p>
-                        <span>ReactJs|Redux|React Hooks|React Hook Form|CSS|Axios</span>
-                        <div class="btn__projects">
-                            <a href="https://wowshop-diego-tuesta.netlify.app/"   target="_blank">Demo</a>
-                            <a href="https://github.com/DiegoTuesta/wowshop" target="_blank">Repo</a>
+                        <div class="project__body">
+                            <h3>Mundo Chachapoyas</h3>
+                            <p>Web portal that promotes tourism in the Amazonas region of Peru, with listings for accommodation, services, experiences, attractions and typical dishes.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>React</li><li>Tailwind</li><li>React Router</li><li>Axios</li><li>Cognito</li>
+                            </ul>
+                            <div class="project__links">
+                                <a class="btn btn--primary btn--sm" href="https://mundochachapoyas.pe/" target="_blank" rel="noopener">Live site<span class="sr-only">: Mundo Chachapoyas (opens in a new tab)</span></a>
+                                <span class="project__note">Client project · private code</span>
+                            </div>
                         </div>
-                    </div>
-                </article>
-                <article class="card-project">
-                    <div class="card__img">
-                        <img src="./assets/img/pokedex-m.png"  alt="">
-                        <img src="./assets/img/pokedex-w.png" alt="">
-                    </div>
-                    <div class="card__content--project">
-                        <h2>Pokedex</h2>
-                        <p>
-                            Example of implementation and consumption of large APIs, handling concepts such as paging and indexing autocomplete searches. There's nothing a pokedex does that this site doesn't.
-                        </p>
-                        <span>ReactJs|Redux|React Hooks|CSS|Axios</span>
-                        <div class="btn__projects">
-                            <a href="https://pokedex-diego-tuesta.netlify.app/" target="_blank">Demo</a>
-                            <a href="https://github.com/DiegoTuesta/pokeapi" target="_blank">Repo</a>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project__media">
+                            <img src="./assets/img/shop-w.webp" alt="WowShop e-commerce product list on desktop" width="1200" height="555" loading="lazy" decoding="async">
+                            <img class="project__phone" src="./assets/img/shop-m.webp" alt="" width="191" height="434" loading="lazy" decoding="async">
                         </div>
-                    </div>
-                </article>
-                <article class="card-project">
-                    <div class="card__img">
-                        <img src="./assets/img/ricky-m.png" alt="">
-                        <img src="./assets/img/ricky-w.png" alt="">
-                    </div>
-                    <div class="card__content--project">
-                        <h2>Rick and Morty</h2>
-                        <p>
-                            This application is capable of organizing all the inhabitants of the famous TV show Rick and Morty by location and showing you the information of each one of them, just enter a location in the search bar.
-                        </p>
-                        <span>ReactJs|React Hooks|CSS|Axios</span>
-                        <div class="btn__projects">
-                            <a href="https://rick-and-morty-diego-tuesta.netlify.app/" target="_blank">Demo</a>
-                            <a href="https://github.com/DiegoTuesta/rick-and-morty" target="_blank">Repo</a>
+                        <div class="project__body">
+                            <h3>E-Commerce (WowShop)</h3>
+                            <p>Fully functional online store: create an account and log in from any device, add products to your cart, simulate purchases and review your purchase history.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>React</li><li>Redux</li><li>React Hook Form</li><li>Axios</li><li>CSS</li>
+                            </ul>
+                            <div class="project__links">
+                                <a class="btn btn--primary btn--sm" href="https://wowshop-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: E-Commerce (opens in a new tab)</span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/wowshop" target="_blank" rel="noopener">Code<span class="sr-only">: E-Commerce on GitHub (opens in a new tab)</span></a>
+                            </div>
                         </div>
-                    </div>
-                </article>
-                <article class="card-project">
-                    <div class="card__img">
-                        <img src="./assets/img/weather-m.png" alt="">
-                        <img src="./assets/img/weather-w.png" alt="">
-                    </div>
-                    <div class="card__content--project">
-                        <h2>Weather App</h2>
-                        <p>
-                            This application gives you the temperature in real time according to the location of the browser. As well as the city you enter.
-                        </p>
-                        <span>ReactJs|React Hooks|CSS|Axios</span>
-                        <div class="btn__projects">
-                            <a href="https://climate-app-diego-tuesta.netlify.app/" target="_blank">Demo</a>
-                            <a href="https://github.com/DiegoTuesta/climate-app" target="_blank">Repo</a>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project__media">
+                            <img src="./assets/img/pokedex-w.webp" alt="Pokédex app listing Pokémon on desktop" width="1200" height="577" loading="lazy" decoding="async">
+                            <img class="project__phone" src="./assets/img/pokedex-m.webp" alt="" width="291" height="583" loading="lazy" decoding="async">
                         </div>
-                    </div>
-                </article>
+                        <div class="project__body">
+                            <h3>Pokédex</h3>
+                            <p>Consumes a large public API with pagination, filtering and autocomplete search. There's nothing a Pokédex does that this site doesn't.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>React</li><li>Redux</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
+                            </ul>
+                            <div class="project__links">
+                                <a class="btn btn--primary btn--sm" href="https://pokedex-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Pokédex (opens in a new tab)</span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/pokeapi" target="_blank" rel="noopener">Code<span class="sr-only">: Pokédex on GitHub (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project__media">
+                            <img src="./assets/img/ricky-w.webp" alt="Rick and Morty location explorer on desktop" width="1200" height="570" loading="lazy" decoding="async">
+                            <img class="project__phone" src="./assets/img/ricky-m.webp" alt="" width="199" height="531" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project__body">
+                            <h3>Rick and Morty</h3>
+                            <p>Organizes the inhabitants of the Rick and Morty universe by location and shows each character's details. Just type a location in the search bar.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>React</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
+                            </ul>
+                            <div class="project__links">
+                                <a class="btn btn--primary btn--sm" href="https://rick-and-morty-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Rick and Morty (opens in a new tab)</span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/rick-and-morty" target="_blank" rel="noopener">Code<span class="sr-only">: Rick and Morty on GitHub (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <div class="project__media">
+                            <img src="./assets/img/weather-w.webp" alt="Weather app showing current conditions on desktop" width="1200" height="574" loading="lazy" decoding="async">
+                            <img class="project__phone" src="./assets/img/weather-m.webp" alt="" width="295" height="553" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project__body">
+                            <h3>Weather App</h3>
+                            <p>Shows real-time weather for the browser's location or for any city you search.</p>
+                            <ul class="tags" aria-label="Technologies">
+                                <li>React</li><li>React Hooks</li><li>Axios</li><li>CSS</li>
+                            </ul>
+                            <div class="project__links">
+                                <a class="btn btn--primary btn--sm" href="https://climate-app-diego-tuesta.netlify.app/" target="_blank" rel="noopener">Demo<span class="sr-only">: Weather App (opens in a new tab)</span></a>
+                                <a class="btn btn--ghost btn--sm" href="https://github.com/diegotuestacode/climate-app" target="_blank" rel="noopener">Code<span class="sr-only">: Weather App on GitHub (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="more-link">
+                    <a href="https://github.com/diegotuestacode?tab=repositories" target="_blank" rel="noopener">
+                        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-github"/></svg> More projects on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
             </div>
         </section>
-        <section id="contact" class="contact">
-            <h2>CONTACT ME</h2>
-            <div class="contact-container">
-                <!-- <a href="https://www.linkedin.com/in/diego-andres-tuesta-perez/" ><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/DiegoTuesta/" ><i class="fa-brands fa-github"></i></a>
-                <a href="mailto:diego.productividad@gmail.com" ><i class="fa-solid fa-envelope"></i></a>
-                <a href="tel:+51950968012"><i class="fa-solid fa-mobile"></i></a> -->
-                <!-- <form id="formulario" action="https://formsubmit.co/b5e87905e85e9a05adec84cde345f658" method="POST"  class="formulario"> -->
-                <form id="formulario" class="formulario">
-                    <div class="form-control">
-                        <label for="email_name">Name</label>
-                        <input id="email_name" name="email_name" required type="text">
+
+        <section id="education" class="section">
+            <div class="container">
+                <h2 class="section__title">Education &amp; certifications</h2>
+                <div class="edu">
+                    <article class="card edu__item reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-cap"/></svg>
+                        <div>
+                            <h3>Master's in IT Management and Digital Transformation</h3>
+                            <p>Universidad Tecnológica del Perú (UTP) · Oct 2024 – Oct 2026</p>
+                        </div>
+                    </article>
+                    <article class="card edu__item reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-cap"/></svg>
+                        <div>
+                            <h3>Systems Engineering</h3>
+                            <p>Universidad Nacional de la Amazonía Peruana (UNAP) · Mar 2015 – Feb 2020</p>
+                        </div>
+                    </article>
+                </div>
+
+                <h3 class="subsection__title">Certifications</h3>
+                <ul class="certs">
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4>GitHub Copilot</h4>
+                            <p>Microsoft · Issued Jan 2026 · Expires Jan 2028</p>
+                            <p class="cert__id">Credential ID CB3796D506E6B3D7</p>
+                            <a class="cert__link" href="https://learn.microsoft.com/en-us/users/diegotuesta-5700/credentials/cb3796d506e6b3d7" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: GitHub Copilot (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4 lang="es">Curso Profesional de Docker</h4>
+                            <p>Código Facilito · Issued Nov 2023</p>
+                            <p class="cert__id">Credential ID 3698b811-0804-44c0-9b3b-7727969ea0e8</p>
+                            <a class="cert__link" href="https://codigofacilito.com/certificates/104337" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Docker (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4 lang="es">Taller de introducción a Jenkins</h4>
+                            <p>Código Facilito · Issued Nov 2023</p>
+                            <p class="cert__id">Credential ID 7cd4c029-45a8-4331-8338-31df02498d21</p>
+                            <a class="cert__link" href="https://codigofacilito.com/certificates/104313" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Jenkins (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4 lang="es">Desarrollo de Aplicaciones Web con React</h4>
+                            <p>Academlo · Issued Jan 2023</p>
+                            <p class="cert__id">Credential ID 76279232838311</p>
+                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/76279232838311" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: React (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4 lang="es">Fundamentos de Desarrollo Web</h4>
+                            <p>Academlo · Issued Jan 2023</p>
+                            <p class="cert__id">Credential ID 51033404505250</p>
+                            <a class="cert__link" href="https://certificates.academlo.com/en/verify/51033404505250" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: Web Development Fundamentals (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4>CCNA: Enterprise Networking, Security, and Automation</h4>
+                            <p>Cisco · Issued Oct 2022</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/6b3a6236-f7f8-4e6c-986e-29eefcddfbcb" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Enterprise Networking (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4>CCNA: Switching, Routing, and Wireless Essentials</h4>
+                            <p>Cisco · Issued Apr 2022</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/708da91c-50ee-4ce2-b6b0-9d622387de89" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Switching, Routing, and Wireless (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="card cert reveal">
+                        <svg class="icon edu__icon" aria-hidden="true"><use href="#i-award"/></svg>
+                        <div class="cert__body">
+                            <h4>CCNA: Introduction to Networks</h4>
+                            <p>Cisco · Issued Nov 2021</p>
+                            <a class="cert__link" href="https://www.credly.com/badges/0a2d7bb3-6de8-4f1c-9d3e-f66e08398733" target="_blank" rel="noopener">Show credential <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">: CCNA Introduction to Networks (opens in a new tab)</span></a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="section section--alt">
+            <div class="container contact">
+                <div class="contact__intro reveal">
+                    <h2 class="section__title">Let's work together</h2>
+                    <p>Have a project, a role or a question? Send me a message and I'll get back to you soon.</p>
+                    <ul class="contact__links">
+                        <li><a href="mailto:diego.productividad@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> diego.productividad@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/diegotuestacode/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> linkedin.com/in/diegotuestacode<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/diegotuestacode" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> github.com/diegotuestacode<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+                <form id="formulario" class="form card reveal" novalidate>
+                    <div class="form__row">
+                        <div class="form__field">
+                            <label for="email_name">Name</label>
+                            <input id="email_name" name="email_name" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="form__field">
+                            <label for="email_email">Email</label>
+                            <input id="email_email" name="email_email" type="email" autocomplete="email" required>
+                        </div>
                     </div>
-                    <div class="form-control">
-                        <label for="email_email">Email</label>
-                        <input id="email_email" name="email_email" required type="email">
-                    </div>
-                    <div class="form-control">
+                    <div class="form__field">
                         <label for="email_subject">Subject</label>
-                        <input id="email_subject" name="email_subject" required type="text">
+                        <input id="email_subject" name="email_subject" type="text" required>
                     </div>
-                    <div class="form-control">
+                    <div class="form__field">
                         <label for="email_message">Message</label>
-                        <textarea name="email_message" required id="email_message"  rows="5"></textarea>
+                        <textarea id="email_message" name="email_message" rows="5" required></textarea>
                     </div>
-                   
-                    <div>
-                       <button class="btn-form" type="submit">Send</button>
-                    </div>
-                  
-                    
-                    
+                    <button class="btn btn--primary form__submit" type="submit">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span class="form__submit-label">Send message</span>
+                    </button>
+                    <p class="form__status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
     </main>
-    <footer>
-        <nav class="footer">
-            <p>&copy; Diego Tuesta - created with <i class="fa-solid fa-heart"></i> for the world!</p>
-        </nav>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; <span id="year">2026</span> Diego Tuesta · Made with <svg class="icon icon--sm icon--heart" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">love</span> in Peru</p>
+            <a href="#home">Back to top ↑</a>
+        </div>
     </footer>
-    <!-- https://vincentgarreau.com/particles.js/ -->
-    <script type="text/javascript" src="./assets/js/particles.min.js" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="./assets/js/kit.fontawesome.com_73d94b16ae.js" crossorigin="anonymous"></script>
-    <!-- typed.js -->
-    <script type="text/javascript" src="./assets/js/unpkg.com_typed.js@2.0.16_dist_typed.umd.js" crossorigin="anonymous"></script>
-    <!-- email envio -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <script type="text/javascript" src="./assets/js/main.js" crossorigin="anonymous"></script>
-    
+
+    <script src="./assets/js/vendor/particles.min.js" defer></script>
+    <script src="./assets/js/vendor/typed.umd.min.js" defer></script>
+    <script src="./assets/js/vendor/emailjs.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
 </body>
 </html>
