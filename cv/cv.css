@@ -1,0 +1,370 @@
+:root {
+    --accent: #c8001c;
+    --accent-bg: #e0182f;
+    --text: #121a2b;
+    --muted: #4a5670;
+    --line: #d9deea;
+    --paper: #ffffff;
+    --page-bg: #eceff6;
+    --toolbar-bg: rgb(236 239 246 / .9);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b1220;
+        --toolbar-bg: rgb(11 18 32 / .9);
+    }
+
+    .toolbar {
+        color: #e8edf5;
+    }
+
+    .toolbar .tbtn:not(.tbtn--primary) {
+        background: #152238;
+        border-color: #25375a;
+        color: #e8edf5;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--page-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-bg);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Screen-only toolbar */
+
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem max(1.25rem, calc((100% - 210mm) / 2));
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.toolbar__back {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.toolbar__back:hover {
+    color: var(--accent-bg);
+}
+
+.toolbar__actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.tbtn {
+    display: inline-flex;
+    align-items: center;
+    padding: .5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--text);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tbtn--primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-bg);
+    color: #fff;
+}
+
+.tbtn:hover {
+    filter: brightness(.95);
+}
+
+/* Paper */
+
+.paper {
+    width: min(100% - 2rem, 210mm);
+    margin: 1rem auto 3rem;
+    padding: 16mm 16mm 14mm;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 20px 50px -20px rgb(18 26 43 / .35);
+}
+
+.cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--accent-bg);
+}
+
+.cv-header h1 {
+    font-size: 2.4rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.cv-header h1 span {
+    color: var(--accent);
+}
+
+.cv-title {
+    margin-top: .4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.cv-contact {
+    list-style: none;
+    text-align: right;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.cv-contact a {
+    text-decoration: none;
+}
+
+.cv-contact a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.cv-section {
+    margin-top: 1.25rem;
+}
+
+.cv-section h2 {
+    margin-bottom: .6rem;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .25rem;
+}
+
+.cv-section > p {
+    color: var(--text);
+}
+
+.job + .job {
+    margin-top: .9rem;
+}
+
+.job__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.job h3,
+.edu h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.job h3 span {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.job__date {
+    flex-shrink: 0;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.job__client {
+    font-size: .85rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.job ul,
+.certs,
+.projects {
+    margin: .3rem 0 0 1.1rem;
+}
+
+.job li + li,
+.certs li + li,
+.projects li + li {
+    margin-top: .15rem;
+}
+
+.job li::marker,
+.certs li::marker,
+.projects li::marker {
+    color: var(--accent-bg);
+}
+
+.skills {
+    display: grid;
+    gap: .35rem;
+}
+
+.skills div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+}
+
+.skills dt {
+    font-weight: 700;
+}
+
+.edu + .edu {
+    margin-top: .5rem;
+}
+
+.edu p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.certs a,
+.projects a {
+    font-weight: 600;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    body {
+        font-size: 14px;
+    }
+
+    .paper {
+        width: 100%;
+        margin: 0;
+        padding: 1.5rem 1.25rem;
+        border-radius: 0;
+    }
+
+    .cv-header,
+    .job__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .job__head {
+        gap: 0;
+    }
+
+    .cv-contact {
+        text-align: left;
+    }
+
+    .skills div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Print: A4 and Letter both fit with these margins */
+
+@page {
+    margin: 14mm 14mm 12mm;
+}
+
+@media print {
+    :root {
+        --page-bg: #fff;
+    }
+
+    body {
+        font-size: 9.5pt;
+        line-height: 1.4;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .paper {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .cv-header h1 {
+        font-size: 24pt;
+    }
+
+    .cv-contact {
+        font-size: 8.5pt;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .job,
+    .edu,
+    .skills div,
+    .certs li {
+        break-inside: avoid;
+    }
+
+    .cv-section {
+        margin-top: .9rem;
+    }
+
+    .cv-section h2 {
+        break-after: avoid;
+    }
+
+    .job + .job {
+        margin-top: .7rem;
+    }
+
+    .certs {
+        columns: 2;
+        column-gap: 2rem;
+    }
+
+    .certs li {
+        margin-top: 0;
+        margin-bottom: .15rem;
+    }
+}
